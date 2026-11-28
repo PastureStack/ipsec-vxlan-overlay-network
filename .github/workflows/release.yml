@@ -1,6 +1,6 @@
 name: Release IPsec overlay
 
-# A release is dispatched from main only after an annotated v0.14.44 tag and
+# A release is dispatched from main only after an annotated v0.14.45 tag and
 # successful, same-commit Security release gate and CodeQL verification runs.
 # GHCR, registry attestations, and GitHub Releases are not an atomic transaction.
 # All source/product/runtime gates precede the image push. A later failure may
@@ -9,11 +9,11 @@ on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: Existing annotated, numeric v0.14.44 tag at main HEAD
+        description: Existing annotated, numeric v0.14.45 tag at main HEAD
         required: true
         type: choice
         options:
-          - v0.14.44
+          - v0.14.45
       security_run_id:
         description: Successful same-SHA Security release gate run ID
         required: true
@@ -35,7 +35,7 @@ permissions:
   attestations: write
 
 concurrency:
-  group: ipsec-vxlan-overlay-release-v0.14.44
+  group: ipsec-vxlan-overlay-release-v0.14.45
   cancel-in-progress: false
 
 jobs:
@@ -48,9 +48,9 @@ jobs:
       CODEQL_RUN_ID: ${{ inputs.codeql_run_id }}
       RESUME_DIGEST: ${{ inputs.resume_digest }}
       GH_TOKEN: ${{ github.token }}
-      SERVICE_IMAGE: ghcr.io/pasturestack/ipsec-vxlan-overlay-network:v0.14.44
+      SERVICE_IMAGE: ghcr.io/pasturestack/ipsec-vxlan-overlay-network:v0.14.45
       LOCAL_IMAGE: local/pasturestack/ipsec-vxlan-overlay-network:0.14.44
-      TRIVY_IMAGE: aquasec/trivy:0.74.0@sha256:62b1e65e8869bc4b4c6aa4fa2b21595256c7c2f6018a9d9ad61caf87187c1969
+      TRIVY_IMAGE: aquasec/trivy:0.76.2@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb
       GOFLAGS: -mod=vendor
       GOWORK: off
       GOTOOLCHAIN: local
@@ -67,7 +67,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$GITHUB_REF" = refs/heads/main
-          test "$RELEASE_TAG" = v0.14.44
+          test "$RELEASE_TAG" = v0.14.45
           [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
           [[ "$SECURITY_RUN_ID" =~ ^[0-9]+$ ]]
           [[ "$CODEQL_RUN_ID" =~ ^[0-9]+$ ]]
@@ -168,6 +168,7 @@ jobs:
           if [ -z "$RESUME_DIGEST" ]; then
             VERSION_OVERRIDE=0.14.44 TAG=0.14.44 REPO=local/pasturestack \
               CHECK_QUALIFIED_BACKPORTS=1 IMAGE_REVISION="$SOURCE_SHA" ./scripts/package
+              git diff --exit-code HEAD -- .
             test "$(wc -l < dist/images)" -eq 1
             grep -Fx "$LOCAL_IMAGE" dist/images
             test "$(docker image inspect "$LOCAL_IMAGE" \
@@ -395,7 +396,7 @@ jobs:
         run: |
           set -euo pipefail
           gh release create "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --verify-tag \
-            --title 'IPsec Overlay v0.14.44' \
+            --title 'IPsec Overlay v0.14.45' \
             --notes "Source ${SOURCE_SHA}; Security gate run ${SECURITY_RUN_ID}; CodeQL run ${CODEQL_RUN_ID}. GHCR image ${SERVICE_IMAGE}@$(cat dist/release/image-digest.txt | sed 's/^.*@//')." \
             dist/release/ipsec-vxlan-overlay-network-0.14.44-linux-amd64.tar.xz \
             dist/release/source-sbom.cdx.json \

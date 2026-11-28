@@ -1,6 +1,6 @@
 # PastureStack IPsec/VXLAN Overlay Network
 
-Linux runtime **`v0.14.44`** uses Go 1.27.4 and Canonical-signed Ubuntu 26.04 APT, CA and glibc updates while preserving the selected coreutils provider. The runtime retains the qualified PCRE2 and rust-coreutils backports.
+Linux runtime **`v0.14.45`** uses Go 1.27.4 and Canonical-signed Ubuntu 26.04 APT, CA and glibc updates while preserving the selected coreutils provider. The runtime retains the qualified PCRE2 and rust-coreutils backports.
 
 The final image installs Canonical's Ubuntu 26.04 package `libbrotli1 1.2.0-3ubuntu0.1` from the signed `20261107T200000Z` security snapshot for [USN-8956-1](https://ubuntu.com/security/notices/USN-8956-1).
 
@@ -12,8 +12,8 @@ PastureStack is an independent community effort to preserve, audit, and moderniz
 
 ## Release status
 
-Select `ghcr.io/pasturestack/ipsec-vxlan-overlay-network:v0.14.44` through the infrastructure
-Catalog. The [release](https://github.com/PastureStack/ipsec-vxlan-overlay-network/releases/tag/v0.14.44) includes the image digest, provenance and SBOM. The release candidate passed isolated two-node IPsec and VXLAN forwarding and CNI lifecycle checks.
+Select `ghcr.io/pasturestack/ipsec-vxlan-overlay-network:v0.14.45` through the infrastructure
+Catalog. The [release](https://github.com/PastureStack/ipsec-vxlan-overlay-network/releases/tag/v0.14.45) includes the image digest, provenance and SBOM. The release candidate passed isolated two-node IPsec and VXLAN forwarding and CNI lifecycle checks.
 
 The image is launched by the infrastructure Catalog. The IPsec router requires
 host PID access, privileged networking, and the namespace contract in
@@ -95,3 +95,7 @@ The official upstream history and original copyright notices are preserved. See 
 The repository source is licensed under Apache License 2.0. The runtime image also contains separately licensed operating-system packages, including strongSwan under GPL-2.0-or-later with the OpenSSL exception. Those components are not relicensed by PastureStack.
 
 Security micro-updates are constrained by `security/ubuntu-security-packages.lock` to the signed Ubuntu 26.04 snapshot of 2026-10-23; the general package snapshot remains unchanged. Builds record the resulting package versions in `/usr/share/pasturestack/ubuntu-security-packages.tsv`. Existing runtime and firewall contracts are unchanged.
+
+The runtime consumes Ubuntu 26.04 signed Kerberos security packages
+`1.22.1-2ubuntu4.3` (USN-9202-1). Only installed packages are upgraded;
+service arguments, network ownership and persistent data contracts are unchanged.
