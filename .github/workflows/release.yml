@@ -168,6 +168,7 @@ jobs:
           if [ -z "$RESUME_DIGEST" ]; then
             VERSION_OVERRIDE=0.14.44 TAG=0.14.44 REPO=local/pasturestack \
               CHECK_QUALIFIED_BACKPORTS=1 IMAGE_REVISION="$SOURCE_SHA" ./scripts/package
+              git diff --exit-code HEAD -- .
             test "$(wc -l < dist/images)" -eq 1
             grep -Fx "$LOCAL_IMAGE" dist/images
             test "$(docker image inspect "$LOCAL_IMAGE" \

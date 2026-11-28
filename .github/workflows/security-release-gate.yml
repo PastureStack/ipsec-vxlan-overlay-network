@@ -110,6 +110,7 @@ jobs:
           cd "$GITHUB_WORKSPACE"
           export PATH="/usr/local/go/bin:$PATH"
           CHECK_QUALIFIED_BACKPORTS=1 ./scripts/package
+          git diff --exit-code HEAD -- .
           test "$(cat dist/images)" = "$IMAGE"
           test "$(docker image inspect "$IMAGE" --format '{{index .Config.Labels "org.opencontainers.image.version"}}')" = "$CANDIDATE_VERSION"
           test "$(docker image inspect "$IMAGE" --format '{{index .Config.Labels "org.opencontainers.image.revision"}}')" = "$GITHUB_SHA"

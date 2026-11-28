@@ -5,7 +5,10 @@ source "$(dirname "$0")/version"
 cd "$(dirname "$0")/.."
 
 cleanup_package_staging() {
-    rm -f package/ubuntu-apt.lock package/security/install-ubuntu-security-updates.sh package/security/ubuntu-security-packages.lock security/ubuntu-20261128-security.lock package/security/ubuntu-20261128-security.lock
+    rm -f -- package/ubuntu-apt.lock \
+        package/security/install-ubuntu-security-updates.sh \
+        package/security/ubuntu-security-packages.lock \
+        package/security/ubuntu-20261128-security.lock
 }
 trap cleanup_package_staging EXIT
 
