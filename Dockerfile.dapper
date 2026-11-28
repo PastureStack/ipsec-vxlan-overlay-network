@@ -170,5 +170,11 @@ WORKDIR ${DAPPER_SOURCE}
 
 RUN git config --system --add safe.directory ${DAPPER_SOURCE}
 
+
+# Separate current security overlay keeps the frozen build baseline reproducible.
+COPY ubuntu-builder-security-20261128.lock /licenses/ubuntu-builder-security-20261128.lock
+RUN UBUNTU_SECURITY_ARCHIVE=https://archive.ubuntu.com/ubuntu sh /usr/local/lib/pasturestack/install-ubuntu-security-updates.sh /licenses/ubuntu-builder-security-20261128.lock /etc/ssl/certs/ca-certificates.crt
+
 ENTRYPOINT ["./scripts/entry"]
+
 CMD ["ci"]
